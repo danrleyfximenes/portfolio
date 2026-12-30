@@ -1,0 +1,46 @@
+﻿---
+import { socialLinks, socialLabels, socialIcons } from "@/data/social";
+import { siteConfig } from "@/data/constants";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t bg-muted/30" role="contentinfo">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <h3 class="font-display font-semibold text-lg text-foreground">Dánrley Ximenes</h3>
+        <p class="mt-2 text-sm text-muted-foreground">Desenvolvedor Full-Stack apaixonado por criar soluções web e mobile performáticas, acessíveis e bem documentadas.</p>
+        <div class="mt-6 flex items-center gap-4">
+          {Object.entries(socialLinks).map(([key, url]) => (
+            <a href={key === "email" ? "mailto:" + url : url} target="_blank" rel="noopener noreferrer" aria-label={socialLabels[key as keyof typeof socialLabels]} class="text-muted-foreground hover:text-primary transition-colors"><svg class="h-5 w-5" aria-hidden="true"><use href={"#icon-" + socialIcons[key as keyof typeof socialIcons]} /></svg></a>
+          ))}
+        </div>
+      </div>
+      
+      <nav aria-label="Navegação do rodapé">
+        <h4 class="font-medium text-foreground">Navegação</h4>
+        <ul class="mt-4 space-y-2">
+          <li><a href="#sobre" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Sobre</a></li>
+          <li><a href="#habilidades" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Habilidades</a></li>
+          <li><a href="#projetos" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Projetos</a></li>
+          <li><a href="#contato" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Contato</a></li>
+        </ul>
+      </nav>
+      
+      <div>
+        <h4 class="font-medium text-foreground">Contato</h4>
+        <ul class="mt-4 space-y-2 text-sm text-muted-foreground">
+          <li><a href={"mailto:" + socialLinks.email} class="hover:text-foreground transition-colors">{socialLinks.email}</a></li>
+          <li><a href={socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">WhatsApp: +55 85 99730-8534</a></li>
+          <li>Fortaleza, CE - Brasil</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="mt-12 border-t pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-muted-foreground">© {currentYear} {siteConfig.name}. Todos os direitos reservados.</p>
+      <p class="text-sm text-muted-foreground">Construído com <span class="text-primary">Astro</span>, <span class="text-primary">Tailwind CSS</span> e <span class="text-primary">Shadcn/ui</span></p>
+    </div>
+  </div>
+</footer>

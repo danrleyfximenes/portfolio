@@ -1,0 +1,17 @@
+﻿---
+import Layout from "@/components/layout/Layout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import About from "@/components/sections/About.astro";
+import Skills from "@/components/sections/Skills.astro";
+import Projects from "@/components/sections/Projects.astro";
+import Contact from "@/components/sections/Contact.astro";
+import { siteConfig } from "@/data/constants";
+---
+
+<Layout title={siteConfig.name} description={siteConfig.description}>
+  <Hero />
+  <About />
+  <Skills />
+  <Projects />
+  <Contact />
+</Layout>

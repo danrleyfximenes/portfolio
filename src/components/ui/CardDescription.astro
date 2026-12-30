@@ -1,0 +1,14 @@
+﻿---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  className?: string;
+  children: any;
+}
+
+const { className, children } = Astro.props;
+---
+
+<p class={cn("text-sm text-muted-foreground", className)}>
+  <slot>{children}</slot>
+</p>

@@ -1,0 +1,15 @@
+﻿---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  className?: string;
+  type?: "single" | "multiple";
+  children: any;
+}
+
+const { className, type = "single", children } = Astro.props;
+---
+
+<div class={cn("w-full", className)}>
+  <slot>{children}</slot>
+</div>

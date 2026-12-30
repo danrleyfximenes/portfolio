@@ -1,0 +1,87 @@
+﻿---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  class?: string;
+  totalPages: number;
+  currentPage: number;
+  onPageChange: (page: number) => void;
+  showFirstLast?: boolean;
+  showPrevNext?: boolean;
+  maxVisiblePages?: number;
+}
+
+const { class: className, totalPages, currentPage, onPageChange, showFirstLast = true, showPrevNext = true, maxVisiblePages = 5 } = Astro.props;
+
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+const visiblePages = pages.filter(page => {
+  if (page === 1 || page === totalPages) return true;
+  if (page >= currentPage - Math.floor(maxVisiblePages / 2) && page <= currentPage + Math.floor(maxVisiblePages / 2)) return true;
+  return false;
+});
+---
+
+<nav class={cn("flex items-center gap-1", className)} aria-label="Paginação">
+  {showFirstLast && (
+    <button
+      class={cn("h-9 w-9 rounded-md border bg-background", currentPage === 1 && "opacity-50 pointer-events-none")}
+      onclick="onPageChange(1)"
+      disabled={currentPage === 1}
+      aria-label="Primeira página"
+    >
+      <svg class="h-4 w-4 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 19H7V5M5 5l7 7-7 7"/></svg>
+    </button>
+  )}
+  
+  {showPrevNext && (
+    <button
+      class={cn("h-9 w-9 rounded-md border bg-background", currentPage === 1 && "opacity-50 pointer-events-none")}
+      onclick="onPageChange(currentPage - 1)"
+      disabled={currentPage === 1}
+      aria-label="Página anterior"
+    >
+      <svg class="h-4 w-4 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  )}
+  
+  {visiblePages.map((page, i) => {
+    const isEllipsis = i > 0 && visiblePages[i - 1] !== page - 1;
+    const isNextEllipsis = i < visiblePages.length - 1 && visiblePages[i + 1] !== page + 1;
+    return (
+      <>
+        {isEllipsis && <span class="h-9 w-9 flex items-center justify-center text-muted-foreground">...</span>}
+        <button
+          class={cn("h-9 min-w-9 rounded-md border", page === currentPage ? "bg-primary text-primary-foreground" : "bg-background hover:bg-accent")}
+          onclick="onPageChange(page)"
+          aria-label={"Página " + page}
+          aria-current={page === currentPage ? "page" : undefined}
+        >
+          {page}
+        </button>
+        {isNextEllipsis && <span class="h-9 w-9 flex items-center justify-center text-muted-foreground">...</span>}
+      </>
+    );
+  })}
+  
+  {showPrevNext && (
+    <button
+      class={cn("h-9 w-9 rounded-md border bg-background", currentPage === totalPages && "opacity-50 pointer-events-none")}
+      onclick="onPageChange(currentPage + 1)"
+      disabled={currentPage === totalPages}
+      aria-label="Próxima página"
+    >
+      <svg class="h-4 w-4 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  )}
+  
+  {showFirstLast && (
+    <button
+      class={cn("h-9 w-9 rounded-md border bg-background", currentPage === totalPages && "opacity-50 pointer-events-none")}
+      onclick="onPageChange(totalPages)"
+      disabled={currentPage === totalPages}
+      aria-label="Última página"
+    >
+      <svg class="h-4 w-4 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 19h4V5M19 5l-7 7 7 7"/></svg>
+    </button>
+  )}
+</nav>

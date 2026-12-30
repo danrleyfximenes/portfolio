@@ -1,0 +1,96 @@
+﻿---
+import { siteConfig } from "@/data/constants";
+import { socialLinks, socialLabels, socialIcons } from "@/data/social";
+import Button from "@/components/ui/Button.astro";
+import Avatar from "@/components/ui/Avatar.astro";
+---
+
+<section id="hero" class="relative w-full py-20 lg:py-32 overflow-hidden" aria-labelledby="hero-title">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="text-center lg:text-left animate-slide-up">
+        <p class="mb-4 text-sm font-medium text-primary">Full-Stack Developer</p>
+        <h1 id="hero-title" class="mb-6 text-4xl font-display font-bold tracking-tight lg:text-6xl">
+          Olá, sou <span class="text-primary">Dánrley Ximenes</span>
+        </h1>
+        <p class="mb-8 text-lg text-muted-foreground lg:text-xl max-w-xl mx-auto lg:mx-0">
+          {siteConfig.description}
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+          <!-- @ts-ignore -->
+          <Button size="lg" class="w-full sm:w-auto" onclick={() => document.getElementById("projetos")?.scrollIntoView({ behavior: "smooth" })}>
+            Ver Projetos
+            <svg class="ml-2 h-4 w-4" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+          </Button>
+          <!-- @ts-ignore -->
+          <Button size="lg" variant="outline" class="w-full sm:w-auto" onclick={() => document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" })}>
+            Entrar em Contato
+            <svg class="ml-2 h-4 w-4" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </Button>
+        </div>
+        
+        <div class="flex items-center justify-center lg:justify-start gap-6 text-muted-foreground">
+          {Object.entries(socialLinks).map(([key, url]) => (
+            <a
+              href={key === "email" ? "mailto:" + url : url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={socialLabels[key as keyof typeof socialLabels]}
+              class="text-xl transition-colors hover:text-primary hover:scale-110"
+            >
+              <svg class="h-6 w-6" aria-hidden="true">
+                <use href={"#icon-" + socialIcons[key as keyof typeof socialIcons]} />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+      
+      <div class="relative lg:order-first animate-fade-in" style="animation-delay: 200ms;">
+        <div class="relative mx-auto max-w-xs lg:max-w-md">
+          <Avatar
+            size="xl"
+            className="ring-4 ring-primary/20"
+            fallback="DX"
+            alt="Dánrley Ximenes"
+          />
+          
+          <div class="absolute -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 flex gap-2">
+            <div class="p-3 bg-background border rounded-xl shadow-lg animate-slide-up" style="animation-delay: 400ms;">
+              <svg class="h-8 w-8 text-primary" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <div class="p-3 bg-background border rounded-xl shadow-lg animate-slide-up" style="animation-delay: 600ms;">
+              <svg class="h-8 w-8 text-primary" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+            </div>
+            <div class="p-3 bg-background border rounded-xl shadow-lg animate-slide-up" style="animation-delay: 800ms;">
+              <svg class="h-8 w-8 text-primary" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-10 hidden lg:block">
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="p-4 bg-muted/50 rounded-xl">
+              <p class="text-2xl font-bold text-foreground">3+</p>
+              <p class="text-xs text-muted-foreground">Anos de Experiência</p>
+            </div>
+            <div class="p-4 bg-muted/50 rounded-xl">
+              <p class="text-2xl font-bold text-foreground">15+</p>
+              <p class="text-xs text-muted-foreground">Projetos Entregues</p>
+            </div>
+            <div class="p-4 bg-muted/50 rounded-xl">
+              <p class="text-2xl font-bold text-foreground">100%</p>
+              <p class="text-xs text-muted-foreground">Foco em Qualidade</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:block animate-bounce">
+    <svg class="h-6 w-6 text-muted-foreground" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+  </div>
+</section>

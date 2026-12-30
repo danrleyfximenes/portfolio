@@ -1,0 +1,55 @@
+﻿---
+import { socialLinks, socialLabels, socialIcons } from "@/data/social";
+
+const navItems = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#habilidades", label: "Habilidades" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#contato", label: "Contato" },
+];
+---
+
+<header class="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
+    <div class="flex items-center gap-8">
+      <a href="/" class="font-display font-semibold text-xl text-foreground hover:opacity-80 transition-opacity" aria-label="Ir para o início">Dánrley Ximenes</a>
+      <ul class="hidden md:flex items-center gap-6" role="menubar">
+        {navItems.map(item => (<li role="none"><a href={item.href} role="menuitem" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">{item.label}</a></li>))}
+      </ul>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="hidden sm:flex items-center gap-2">
+        {Object.entries(socialLinks).map(([key, url]) => (<a href={key === "email" ? "mailto:" + url : url} target="_blank" rel="noopener noreferrer" aria-label={socialLabels[key as keyof typeof socialLabels]} class="text-muted-foreground hover:text-primary transition-colors"><svg class="h-5 w-5" aria-hidden="true"><use href={"#icon-" + socialIcons[key as keyof typeof socialIcons]} /></svg></a>))}
+      </div>
+      <button id="theme-toggle" aria-label="Alternar tema" class="p-2 rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"><svg class="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" xmlns="http://www.w3.org/2000.svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" xmlns="http://www.w3.org/2000.svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+      <button id="mobile-menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000.svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="md:hidden hidden border-t bg-background px-4 py-4" role="navigation" aria-label="Menu mobile">
+    <ul class="flex flex-col gap-4">
+      {navItems.map(item => (<li><a href={item.href} class="text-lg font-medium text-muted-foreground hover:text-foreground transition-colors">{item.label}</a></li>))}
+      <li class="pt-4 border-t flex items-center gap-4">
+        {Object.entries(socialLinks).map(([key, url]) => (<a href={key === "email" ? "mailto:" + url : url} target="_blank" rel="noopener noreferrer" aria-label={socialLabels[key as keyof typeof socialLabels]} class="text-muted-foreground hover:text-primary transition-colors"><svg class="h-6 w-6" aria-hidden="true"><use href={"#icon-" + socialIcons[key as keyof typeof socialIcons]} /></svg></a>))}
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const themeToggle = document.getElementById("theme-toggle");
+  const html = document.documentElement;
+  function initTheme() { const saved = localStorage.getItem("theme"); const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches; const isDark = saved ? saved === "dark" : prefersDark; html.classList.toggle("dark", isDark); }
+  themeToggle?.addEventListener("click", () => { const isDark = html.classList.toggle("dark"); localStorage.setItem("theme", isDark ? "dark" : "light"); });
+  initTheme();
+  
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  mobileMenuToggle?.addEventListener("click", () => { const isOpen = mobileMenu?.classList.toggle("hidden") === false; mobileMenuToggle?.setAttribute("aria-expanded", String(isOpen)); });
+  mobileMenu?.querySelectorAll("a").forEach(link => { link.addEventListener("click", () => { mobileMenu.classList.add("hidden"); mobileMenuToggle?.setAttribute("aria-expanded", "false"); }); });
+  
+  const icons = { github: '<svg xmlns="http://www.w3.org/2000.svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V21"></path></svg>', linkedin: '<svg xmlns="http://www.w3.org/2000.svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>', mail: '<svg xmlns="http://www.w3.org/2000.svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>', "message-circle": '<svg xmlns="http://www.w3.org/2000.svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>' };
+  const sprite = document.createElement("svg");
+  sprite.style.display = "none";
+  sprite.innerHTML = Object.entries(icons).map(([name, svg]) => { const parser = new DOMParser(); const doc = parser.parseFromString(svg, "image/svg+xml"); const symbol = document.createElementNS("http://www.w3.org/2000/svg", "symbol"); symbol.id = "icon-" + name; symbol.setAttribute("viewBox", "0 0 24 24"); symbol.innerHTML = doc.documentElement.innerHTML; return symbol.outerHTML; }).join("");
+  document.body.prepend(sprite);
+</script>

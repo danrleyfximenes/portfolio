@@ -1,0 +1,22 @@
+﻿---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  className?: string;
+  children: any;
+  orientation?: "horizontal" | "vertical" | "both";
+}
+
+const { className, children, orientation = "vertical" } = Astro.props;
+---
+
+<div class={cn("relative overflow-auto", orientation === "horizontal" && "flex", className)}>
+  <slot>{children}</slot>
+</div>
+
+<style>
+  :host ::-webkit-scrollbar { width: 6px; height: 6px; }
+  :host ::-webkit-scrollbar-track { background: transparent; }
+  :host ::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.3); border-radius: 3px; }
+  :host ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.5); }
+</style>

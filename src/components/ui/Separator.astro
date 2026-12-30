@@ -1,0 +1,17 @@
+﻿---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  className?: string;
+  orientation?: "horizontal" | "vertical";
+  decorative?: boolean;
+}
+
+const { className, orientation = "horizontal", decorative = true } = Astro.props;
+---
+
+<hr
+  role={decorative ? "none" : "separator"}
+  aria-orientation={orientation}
+  class={cn("shrink-0 bg-border", orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]", className)}
+/>

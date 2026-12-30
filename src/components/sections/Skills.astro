@@ -1,0 +1,110 @@
+﻿---
+import { cn } from "@/lib/utils";
+import { skills, skillCategories, type Skill } from "@/data/skills";
+import Badge from "@/components/ui/Badge.astro";
+import Separator from "@/components/ui/Separator.astro";
+
+const levelOrder: Skill["level"][] = ["expert", "advanced", "intermediate", "beginner"];
+
+const levelLabels: Record<Skill["level"], string> = {
+  expert: "Especialista",
+  advanced: "Avançado",
+  intermediate: "Intermediário",
+  beginner: "Iniciante",
+};
+
+const levelColors: Record<Skill["level"], string> = {
+  expert: "bg-primary/10 text-primary border-primary/20",
+  advanced: "bg-blue-500/10 text-blue-500 border-blue-500/20",
+  intermediate: "bg-green-500/10 text-green-500 border-green-500/20",
+  beginner: "bg-gray-500/10 text-gray-500 border-gray-500/20",
+};
+
+const categoriesWithSkills = skillCategories.map((category) => {
+  const categorySkills = skills.filter((skill) => skill.category === category.key);
+  const grouped = levelOrder
+    .map((level) => ({ level, items: categorySkills.filter((skill) => skill.level === level) }))
+    .filter((group) => group.items.length > 0);
+
+  return { ...category, grouped };
+});
+---
+
+<section id="habilidades" class="w-full py-20 lg:py-24 bg-muted/30" aria-labelledby="skills-title">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <header class="mb-12 text-center">
+      <h2 id="skills-title" class="text-3xl font-display font-bold tracking-tight lg:text-4xl">
+        <span class="text-primary">Habilidades</span> & Tecnologias
+      </h2>
+      <Separator className="mx-auto mt-4 w-24" />
+      <p class="mt-4 text-muted-foreground max-w-2xl mx-auto">
+        Tecnologias e ferramentas que uso no dia a dia, organizadas por categoria. Níveis baseados em experiência prática em projetos reais.
+      </p>
+    </header>
+
+    <div class="mb-8" role="tablist" aria-label="Categorias de habilidades">
+      <div class="flex flex-wrap justify-center gap-2">
+        {skillCategories.map((cat) => (
+          <button
+            role="tab"
+            aria-selected={cat.key === "frontend"}
+            aria-controls={"skills-" + cat.key}
+            id={"tab-" + cat.key}
+            data-category={cat.key}
+            class="px-4 py-2 text-sm font-medium rounded-full border transition-all hover:bg-accent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary"
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="space-y-8">
+      {categoriesWithSkills.map((category) => (
+        <div
+          id={"skills-" + category.key}
+          role="tabpanel"
+          aria-labelledby={"tab-" + category.key}
+          hidden={category.key !== "frontend"}
+        >
+          <h3 class="text-lg font-semibold mb-4">{category.label}</h3>
+          <div class="space-y-6">
+            {category.grouped.map((group) => (
+              <div>
+                <h4 class="text-sm font-medium text-muted-foreground mb-3">{levelLabels[group.level]}</h4>
+                <div class="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <Badge variant="outline" className={cn("gap-1", levelColors[group.level])}>
+                      {skill.name}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[role="tab"]').forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const category = tab.getAttribute("data-category");
+      document.querySelectorAll('[role="tab"]').forEach((t) => {
+        t.setAttribute("aria-selected", "false");
+        t.classList.remove("bg-primary", "text-primary-foreground", "border-primary");
+        t.classList.add("border");
+      });
+      document.querySelectorAll('[role="tabpanel"]').forEach((p) => {
+        (p as HTMLElement).hidden = true;
+      });
+      tab.setAttribute("aria-selected", "true");
+      tab.classList.add("bg-primary", "text-primary-foreground", "border-primary");
+      tab.classList.remove("border");
+      const panel = document.getElementById("skills-" + category);
+      if (panel) panel.hidden = false;
+    });
+  });
+</script>

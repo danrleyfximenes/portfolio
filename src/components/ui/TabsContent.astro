@@ -1,0 +1,20 @@
+﻿---
+import { cn } from "@/lib/utils";
+
+interface Props {
+  className?: string;
+  value: string;
+}
+
+const { className, value } = Astro.props;
+---
+
+<div
+  role="tabpanel"
+  id={"panel-" + value}
+  aria-labelledby={"tab-" + value}
+  hidden
+  class={cn("mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", className)}
+>
+  <slot />
+</div>

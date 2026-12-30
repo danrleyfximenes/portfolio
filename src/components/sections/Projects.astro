@@ -1,0 +1,29 @@
+﻿---
+import { getCollection } from "astro:content";
+import { projectCategories } from "@/data/constants";
+import ProjectCard from "../project/ProjectCard.astro";
+import Button from "@/components/ui/Button.astro";
+import Separator from "@/components/ui/Separator.astro";
+
+const projects = await getCollection("projects");
+const featuredProjects = projects.filter((p: any) => p.data.featured).sort((a: any, b: any) => new Date(b.data.startDate).getTime() - new Date(a.data.startDate).getTime());
+const otherProjects = projects.filter((p: any) => !p.data.featured).sort((a: any, b: any) => new Date(b.data.startDate).getTime() - new Date(a.data.startDate).getTime());
+const allProjects = [...featuredProjects, ...otherProjects];
+---
+
+<section id="projetos" class="w-full py-20 lg:py-24" aria-labelledby="projects-title">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- @ts-ignore -->
+    <header class="mb-12 text-center"><h2 id="projects-title" class="text-3xl font-display font-bold tracking-tight lg:text-4xl">Meus <span class="text-primary">Projetos</span></h2><Separator className="mx-auto mt-4 w-24" /><p class="mt-4 text-muted-foreground max-w-2xl mx-auto">Projetos selecionados que demonstram minha experiência em desenvolvimento full-stack, mobile e web.</p></header>
+    <div class="mb-10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filtrar projetos por categoria">{projectCategories.map(cat => (<button data-category={cat.value} class="px-4 py-2 text-sm font-medium rounded-full border transition-all hover:bg-accent data-[active]:bg-primary data-[active]:text-primary-foreground data-[active]:border-primary" aria-pressed={cat.value === "all"}>{cat.label}</button>))}</div>
+    <div id="projects-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{allProjects.map(project => (<ProjectCard project={project} />))}</div>
+    {allProjects.length === 0 && <div class="text-center py-12"><p class="text-muted-foreground">Nenhum projeto encontrado.</p></div>}
+    <div class="mt-10 text-center"><Button variant="outline" size="lg" onclick={() => document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" })}>Tem um projeto em mente? <svg class="ml-2 h-4 w-4" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></Button></div>
+  </div>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll('[data-category]');
+  const projectCards = document.querySelectorAll('[data-project-category]');
+  filterButtons.forEach(btn => { btn.addEventListener('click', () => { const category = btn.getAttribute('data-category'); filterButtons.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('bg-primary', 'text-primary-foreground', 'border-primary'); b.classList.add('border'); }); btn.setAttribute('aria-pressed', 'true'); btn.classList.add('bg-primary', 'text-primary-foreground', 'border-primary'); btn.classList.remove('border'); projectCards.forEach(card => { const cardCategory = card.getAttribute('data-project-category'); if (category === "all" || cardCategory === category) { (card as HTMLElement).style.display = ""; (card as HTMLElement).style.animation = "fade-in 0.3s ease-out"; } else { (card as HTMLElement).style.display = "none"; } }); }); });
+</script>

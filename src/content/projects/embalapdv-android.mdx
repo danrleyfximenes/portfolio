@@ -1,0 +1,164 @@
+﻿---
+title: "EmbalaPDV Android"
+description: "Aplicativo Android nativo para ponto de venda (PDV) e gestão de embalagens, desenvolvido com Capacitor 9, web technologies (HTML/CSS/JS) e API local SQLite via plugin Kotlin. Arquitetura offline-first com ativação offline via Machine ID + Ed25519."
+shortDescription: "App Android PDV offline-first com Capacitor, SQLite nativo e ativação criptográfica."
+image: "/projects/embalapdv-android/03-inicio.png"
+gallery:
+  - "/projects/embalapdv-android/00-galeria.png"
+  - "/projects/embalapdv-android/01-login.png"
+  - "/projects/embalapdv-android/02-ativacao.png"
+  - "/projects/embalapdv-android/03-inicio.png"
+  - "/projects/embalapdv-android/04-pdv.png"
+  - "/projects/embalapdv-android/05-pagamento.png"
+  - "/projects/embalapdv-android/06-venda-concluida.png"
+  - "/projects/embalapdv-android/07-produtos.png"
+  - "/projects/embalapdv-android/08-editar-produto.png"
+  - "/projects/embalapdv-android/09-relatorios.png"
+  - "/projects/embalapdv-android/10-loja-logo.png"
+  - "/projects/embalapdv-android/11-pix-loja.png"
+  - "/projects/embalapdv-android/12-mais.png"
+tags: ["Capacitor", "JavaScript", "Kotlin", "SQLite", "HTML/CSS", "Android", "Ed25519", "Offline-First"]
+category: "mobile"
+status: "completed"
+featured: true
+startDate: "2024-11-01"
+endDate: "2024-12-21"
+links:
+  live: ""
+  github: "https://github.com/danrleyfximenes/EmbalaPDV-Android"
+  caseStudy: ""
+highlights:
+  - "Arquitetura offline-first: 100% funcional sem internet"
+  - "API local SQLite via plugin Kotlin nativo (performance + segurança)"
+  - "Ativação offline criptográfica: Machine ID + assinatura Ed25519"
+  - "66 testes automatizados da API local + 83 verificações E2E no Chrome headless"
+  - "13 telas implementadas: Ativação, Login, PDV, Pagamento (Dinheiro/Pix/Cartão), Produtos CRUD, Relatórios, Loja/Logo, Pix/QR, Configurações"
+  - "Validação completa em aparelho Android real (roteiro de 16 passos)"
+  - "Build automatizado: APK debug/release assinado com Gradle + Keystore"
+  - "Documentação viva: AGENTS.md, ARQUITETURA.md, ESCOPO.md, DECISOES.md, PLANO.md"
+role: "Desenvolvedor Full-Stack (Mobile + Backend Local + DevOps)"
+---
+
+## Sobre o Projeto
+
+O **EmbalaPDV Android** é a versão mobile nativa do sistema EmbalaPDV, um ponto de venda completo para gestão de embalagens e vendas. Diferente de uma simples wrapper WebView, o aplicativo foi arquitetado com uma **API local robusta em SQLite** que roda nativamente no dispositivo Android via plugin Kotlin, garantindo performance, segurança de dados e funcionamento 100% offline.
+
+O projeto foi desenvolvido em **etapas bem definidas** (0 a 4), cada uma com critérios de aceite claros, testes automatizados e documentação técnica completa — seguindo práticas de engenharia de software profissional.
+
+## Arquitetura Técnica
+
+### Stack Principal
+- **Capacitor 9** — Bridge nativo iOS/Android para apps web
+- **HTML/CSS/JS (Vanilla)** — Interface com 13 telas responsivas (390×844)
+- **Kotlin + SQLite** — Plugin nativo para persistência local performática
+- **Ed25519 (TweetNaCl)** — Criptografia de curva elíptica para ativação offline
+- **Gradle 9.8 / AGP 9.4** — Build system moderno
+
+### Decisões Arquiteturais Chave
+
+1. **Sem runtime Node no APK** — O app roda WebView + JS interceptando `fetch` via `api-local.js`
+2. **API Local Completa** — 100% das rotas do desktop replicadas localmente (ativação, auth, produtos, vendas, relatórios, configurações)
+3. **Ativação Offline** — Código permanente `EMBALA-...` validado via Machine ID do aparelho + verificação Ed25519 com chave pública embutida
+4. **Sem Impressora/NF-e** — Escopo deliberadamente enxuto (decisão documentada em `ESCOPO.md`)
+5. **Relatório em Tela** — Sem exportação CSV no mobile (mantido apenas no desktop)
+
+## Funcionalidades Implementadas
+
+### 🔐 Ativação & Autenticação
+- Tela de ativação com validação de código `EMBALA-XXXX-XXXX-XXXX`
+- Machine ID único por dispositivo (Android ID + propriedades de build)
+- Verificação de assinatura Ed25519 offline (chave pública no app)
+- Login local com primeiro usuário livre, demais exigem sessão ativa
+- Usuário `admin` / `senha123` injetado para desenvolvimento
+
+### 🛒 Ponto de Venda (PDV)
+- Interface otimizada para toque (390×844)
+- Busca de produtos com sugestões em tempo real
+- Carrinho com quantidade, desconto, subtotal
+- Finalização com múltiplas formas de pagamento
+
+### 💳 Pagamento Multi-forma
+- **Dinheiro** — Cálculo automático de troco
+- **Pix** — QR Code + copia-e-cola (payload EMV)
+- **Cartão** — Simulação de integração (débito/crédito)
+- Múltiplas formas na mesma venda (ex: R$ 50 dinheiro + R$ 30 Pix)
+
+### 📦 Gestão de Produtos (CRUD Completo)
+- Lista com busca, filtro por categoria, paginação
+- Cadastro/edição com nome, preço, categoria, código de barras
+- **Upload de imagem** via seletor nativo do Android (WebView FileChooser)
+- Validações client-side + server-side (API local)
+
+### 📊 Relatórios em Tela
+- Período selecionável (hoje, semana, mês, personalizado)
+- Totais: vendas, ticket médio, quantidade itens
+- Agrupamento por forma de pagamento
+- Resumo por dia
+- **Histórico de vendas** expansível com detalhes
+- Botão único "Ver Relatório" (sem CSV no mobile)
+
+### ⚙️ Configurações & Extras
+- Loja: nome, endereço (ViaCEP), logo (upload nativo)
+- Pix: chave, nome recebedor, cidade, QR Code dinâmico
+- Tela "Mais": informações do app, versão, logs, limpeza de dados
+
+## Qualidade & Testes
+
+| Tipo | Cobertura | Comando |
+|------|-----------|---------|
+| **Unit/API** | 66 testes (7 suítes) | `npm test` |
+| **E2E Interface** | 83 verificações (Chrome headless 390×844) | `npm run test:e2e` |
+| **Manual Device** | Roteiro 16 passos validado em aparelho real | `docs/ETAPA-4.md` |
+
+Todos os testes passam em CI local. O projeto possui **documentação viva** para onboarding de qualquer desenvolvedor (ver `AGENTS.md`).
+
+## DevOps & Entrega
+
+- **Build Debug**: `scripts/build-debug.bat` → `dist/EmbalaPDV-debug.apk`
+- **Build Release**: `scripts/build-release.bat` → `dist/EmbalaPDV-release.apk` (assinado v2/v3)
+- **Keystore**: Fora do Git (`C:\Users\USER\Documents\EmbalaPDV-Keys\`)
+- **Versionamento**: Tags `v1.0.0` e `v1.0.1` publicadas no GitHub
+- **Validação de Ambiente**: `scripts/verificar-ambiente.ps1` (JDK, SDK, Gradle, Chrome)
+
+## Screenshots
+
+As 13 telas do aplicativo (mockups v2 aprovados):
+
+| Tela | Descrição |
+|------|-----------|
+| 00-galeria | Visão geral de todas as telas |
+| 01-login | Autenticação local |
+| 02-ativacao | Ativação offline com código EMBALA |
+| 03-inicio | Dashboard/home principal |
+| 04-pdv | Ponto de venda com sugestões |
+| 05-pagamento | Seleção de forma de pagamento |
+| 06-venda-concluida | Confirmação de venda finalizada |
+| 07-produtos | Lista de produtos com busca |
+| 08-editar-produto | Formulário CRUD de produto |
+| 09-relatorios | Relatório em tela com histórico |
+| 10-loja-logo | Configuração da loja e logo |
+| 11-pix-loja | Configuração Pix + QR Code |
+| 12-mais | Menu adicional (sobre, logs, limpeza) |
+
+## Repositório & Documentação
+
+- **GitHub**: [danrleyfximenes/EmbalaPDV-Android](https://github.com/danrleyfximenes/EmbalaPDV-Android)
+- **Documentação Principal**: [`AGENTS.md`](https://github.com/danrleyfximenes/EmbalaPDV-Android/blob/main/AGENTS.md) — Guia de entrada para continuar o projeto
+- **Arquitetura**: [`docs/ARQUITETURA.md`](https://github.com/danrleyfximenes/EmbalaPDV-Android/blob/main/docs/ARQUITETURA.md)
+- **Escopo**: [`docs/ESCOPO.md`](https://github.com/danrleyfximenes/EmbalaPDV-Android/blob/main/docs/ESCOPO.md)
+- **Decisões**: [`docs/DECISOES.md`](https://github.com/danrleyfximenes/EmbalaPDV-Android/blob/main/docs/DECISOES.md)
+- **Estado Atual**: [`docs/ESTADO-ATUAL.md`](https://github.com/danrleyfximenes/EmbalaPDV-Android/blob/main/docs/ESTADO-ATUAL.md)
+
+## Próximos Passos (Roadmap)
+
+- [ ] Sincronização opcional com backend/cloud (quando houver conectividade)
+- [ ] Suporte a impressora Bluetooth térmica (ESC/POS)
+- [ ] Exportação de relatório PDF/CSV (compartilhamento nativo)
+- [ ] Modo escuro/claro seguindo preferência do sistema
+- [ ] Testes de acessibilidade (TalkBack, contraste)
+- [ ] Publicação na Play Store (Internal/Closed Testing)
+- [ ] iOS via Capacitor (mesmo codebase web)
+
+---
+
+**Tecnologias**: Capacitor 9 • Android SDK 34 • Kotlin • SQLite • Ed25519 • HTML5 • CSS3 • Vanilla JS • Gradle • GitHub Actions

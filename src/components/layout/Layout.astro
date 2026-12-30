@@ -1,0 +1,82 @@
+﻿---
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "Dánrley Ximenes | Full-Stack Developer", description = "Portfolio de Dánrley Ximenes - Full-Stack Developer" } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, "https://danrleyximenes.vercel.app").href;
+---
+
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F2671F" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1B1D36" media="(prefers-color-scheme: dark)" />
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://danrleyximenes.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://danrleyximenes.vercel.app/og-image.png" />
+    
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Dánrley Ximenes",
+      jobTitle: "Full-Stack Developer",
+      url: "https://danrleyximenes.vercel.app",
+      sameAs: [
+        "https://github.com/danrleyfximenes",
+        "https://www.linkedin.com/in/danrleyximenes",
+      ],
+      knowsAbout: [
+        "React", "TypeScript", "Node.js", "Astro", "Tailwind CSS",
+        "Capacitor", "SQLite", "Mobile Development", "Full-Stack Development"
+      ],
+    })} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-background text-foreground antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-background">
+      Pular para o conteúdo principal
+    </a>
+    
+    <Header />
+    
+    <main id="main-content" class="flex-1" role="main">
+      <slot />
+    </main>
+    
+    <Footer />
+    
+    <script is:inline>
+      (function() {
+        try {
+          var theme = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (theme === 'dark' || (!theme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>

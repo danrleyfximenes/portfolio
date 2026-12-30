@@ -1,0 +1,27 @@
+﻿---
+import { getCollection } from "astro:content";
+import Avatar from "@/components/ui/Avatar.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Separator from "@/components/ui/Separator.astro";
+
+const aboutEntry = (await getCollection("about"))[0];
+const { name, title, bio, avatar, skills } = aboutEntry?.data || { name: "Dánrley Ximenes", title: "Full-Stack Developer", bio: "Desenvolvedor Full-Stack apaixonado por criar soluções web e mobile performáticas, acessíveis e bem documentadas.", skills: ["React", "TypeScript", "Node.js", "Astro", "Tailwind CSS", "Capacitor", "SQLite", "Git/GitHub", "Docker", "CI/CD"] };
+---
+
+<section id="sobre" class="w-full py-20 lg:py-24" aria-labelledby="about-title">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- @ts-ignore -->
+    <header class="mb-12 text-center"><h2 id="about-title" class="text-3xl font-display font-bold tracking-tight lg:text-4xl">Sobre <span class="text-primary">Mim</span></h2><Separator className="mx-auto mt-4 w-24" /></header>
+    <div class="grid lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-1 flex flex-col items-center lg:items-start">
+        <Avatar size="xl" className="mb-6 ring-4 ring-primary/20" fallback={name?.split(" ").map((n: string) => n[0]).join("") || "DX"} src={avatar} alt={name} />
+        <div class="text-center lg:text-left w-full"><h3 class="text-2xl font-semibold">{name}</h3><p class="text-primary font-medium">{title}</p><p class="mt-2 text-sm text-muted-foreground">Fortaleza, CE - Brasil</p></div>
+      </div>
+      <div class="lg:col-span-2 space-y-6">
+        {bio && <div class="prose prose-muted max-w-none"><p class="text-lg text-foreground leading-relaxed">{bio}</p></div>}
+        <div><h4 class="font-semibold mb-3">Stack Principal</h4><div class="flex flex-wrap gap-2">{skills?.map((skill: string) => (<Badge variant="outline" className="gap-1"><svg class="h-3 w-3" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>{skill}</Badge>))}</div></div>
+        <div class="pt-4 border-t"><h4 class="font-semibold mb-3">O que me move</h4><ul class="space-y-2 text-muted-foreground"><li class="flex items-start gap-2"><svg class="h-5 w-5 shrink-0 text-primary" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Qualidade sobre quantidade: código limpo, testado e documentado</span></li><li class="flex items-start gap-2"><svg class="h-5 w-5 shrink-0 text-primary" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Aprendizado contínuo: sempre explorando novas tecnologias e padrões</span></li><li class="flex items-start gap-2"><svg class="h-5 w-5 shrink-0 text-primary" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Experiência do desenvolvedor: ferramentas e processos que aceleram times</span></li><li class="flex items-start gap-2"><svg class="h-5 w-5 shrink-0 text-primary" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Acessibilidade & Performance: software que funciona para todos</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
